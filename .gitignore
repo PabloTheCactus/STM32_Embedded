@@ -1,0 +1,14 @@
+Debug/
+Release/
+.metadata/
+Drivers/
+*.o
+*.d
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+Debug.launch
+language.settings.xml
+org.eclipse.core.resources.prefs
