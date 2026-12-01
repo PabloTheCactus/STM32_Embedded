@@ -52,7 +52,6 @@ void led_blink(){
     			delay(500000);
     		}
 
-
     		// Вимикаємо світлодіод на PD13 (скидаємо біт 13 у GPIOD_ODR)
     		*(__IO *)(GPIOD_BASEADDR + 0x14) &= ~((1UL << 13) | (1UL << 12) | (1UL << 14) | (1UL << 15));
     		delay(500000);
@@ -67,5 +66,5 @@ int main(void)
 	while(!(*(__IO *)(RCC_BASEADDR + 0x00) & (1UL << 17)));//перевіряє чи HSE стабілізувався
 	led_blink();
 
-	for(;;);
+
 }
