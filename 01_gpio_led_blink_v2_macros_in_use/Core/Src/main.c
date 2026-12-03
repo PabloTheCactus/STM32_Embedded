@@ -3,7 +3,7 @@
 
 void Clock_Set_HSE(){
 	RCC->CR |= 16;
-	while (!((RCC->CR) & ~(1UL<<17)));
+	while (!((RCC->CR) & (1UL<<17)));
 }
 
 void LED_Orange_High_State(){
