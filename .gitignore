@@ -2,6 +2,8 @@ Debug/
 Release/
 .metadata/
 Drivers/
+!stm32f4xx_driver_development/drivers/
+!stm32f4xx_driver_development/drivers/**
 *.o
 *.d
 *.elf
