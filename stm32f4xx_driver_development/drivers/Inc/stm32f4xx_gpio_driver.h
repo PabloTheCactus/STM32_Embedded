@@ -12,12 +12,12 @@
 
 typedef struct
 {
-	uint8_t GPIO_PinNumber;
-	uint8_t GPIO_PinMode;				//possible values from @GPIO_PIN_MODES
-	uint8_t GPIO_PinSpeed;
-	uint8_t GPIO_PinPuPdControl;
-	uint8_t GPIO_PinOPType;
-	uint8_t GPIO_PinAltFunMode;
+	uint16_t GPIO_PinNumber;
+	uint16_t GPIO_PinMode;				//possible values from @GPIO_PIN_MODES
+	uint16_t GPIO_PinSpeed;
+	uint16_t GPIO_PinPuPdControl;
+	uint16_t GPIO_PinOPType;
+	uint16_t GPIO_PinAltFunMode;
 }GPIO_PinConfig_t;
 
 
@@ -97,69 +97,7 @@ void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnorDi);
 
 //Init and DeInit
 
-void GPIO_Init(GPIO_Handle_t *pGPIOHandle){
-	uint32_t temp = 0;
-	//MODER
-	 if(pGPIOHandle->GPIO_PinConfig.GPIO_PinMode <= GPIO_MODE_ANALOG)
-	 {
-		 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinMode << (2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-		 pGPIOHandle->pGPIOx->MODER &= ~(0x3 << 2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-		 pGPIOHandle->pGPIOx->MODER |= temp;
-		 temp = 0;
-	 }else{
-
-	 }
-
-	 //OSPEEDR
-
-	 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinSpeed << (2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->OSPEEDR &= ~(0x3 << 2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->OSPEEDR |= temp;
-	 temp = 0;
-
-
-	 //PUPD
-
-	 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinPuPdControl << (2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->PUPDR &= ~(0x3 << 2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->PUPDR |= temp;
-	 temp = 0;
-
-
-	 //OTYPER
-
-	 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinOPType << (pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->OTYPER &= ~(0x1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 pGPIOHandle->pGPIOx->OTYPER |= temp;
-	 temp = 0;
-
-
-	 //AFR Low and High
-	 if(pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
-	 {
-		 uint8_t temp1, temp2;
-		 temp1 = pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber / 8;
-		 temp2 = pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber % 8;
-		 pGPIOHandle->pGPIOx->AFR[temp1] &= ~(0xF << (4 * temp2));
-		 pGPIOHandle->pGPIOx->AFR[temp1] |= (pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber << 4 * temp2);
-
-	 }
-	 //if(pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
-	 //	 {
-	 //		 if(pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber <= 7)
-	 //		 {
-	 //			 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 //			 pGPIOHandle->pGPIOx->AFRL |= temp;
-	 //			 temp = 0;
-	 //		 }
-	 //		 else if (pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber >= 8)
-	 //		 {
-	 //			 temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
-	 //			 pGPIOHandle->pGPIOx->AFRH |= temp;
-	 //			 temp = 0;
-	 //		 }
-	 //	 }
-};
+void GPIO_Init(GPIO_Handle_t *pGPIOHandle);
 void GPIO_DeInit(GPIO_RegDef_t *pGPIOx);//resets the whole port
 
 //Data read and write
