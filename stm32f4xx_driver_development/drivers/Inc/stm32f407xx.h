@@ -8,7 +8,7 @@
 #ifndef INC_STM32F407XX_H_
 #define INC_STM32F407XX_H_
 
-#define __IO /*prefix for volatile uint32_t Input Output Pin*/	volatile uint32_t
+#define __IO                            volatile uint32_t	/*prefix for volatile uint32_t Input Output Pin*/
 
 #define RCC_BASEADDR					0x40023800U  //Reset and clock control base address
 
@@ -143,6 +143,12 @@ typedef struct
 #define GPIOK 							((GPIO_RegDef_t*)GPIOK_BASEADDR)                               //GPIOK type casted to GPIO_RegDef_t
 
 
+
+
+
+
+
+
 /*
  * RCC port section || RCC->xx == (RCC_RegDef_t*)RCC_BASEADDR.xx
  */
@@ -180,7 +186,49 @@ typedef struct {
     __IO PLLI2SCFGR;                    // Offset: 0x84                                                // RCC PLLI2S configuration register
 } RCC_RegDef_t;                         // Reset And Clock Control Register Definition
 
+
 #define RCC								((RCC_RegDef_t*)RCC_BASEADDR)                                  //RCC type casted to RCC_RegDef_t
+
+
+
+/*
+ * Peripheral registers definition for EXTI
+ */
+
+typedef struct {
+    __IO IMR;                            // Offset: 0x00                                                //
+    __IO EMR;                            // Offset: 0x04                                                //
+    __IO RTSR;                           // Offset: 0x08                                                //
+    __IO FTSR;                           // Offset: 0x0C                                                //
+    __IO SWIER;                          // Offset: 0x10                                                //
+    __IO PR;                             // Offset: 0x14
+} EXTI_RegDef_t;                         // EXTI
+
+#define EXTI 							((EXTI_RegDef_t*)EXTI_BASEADDR)
+
+
+
+
+/*
+ * Peripheral registers definition for SYSCFG
+ */
+
+
+typedef struct {
+	__IO MEMRMP;                         // Offset: 0x00
+	__IO PMC;                            // Offset: 0x04
+    __IO EXTICR[4];                      // Reserved: 0x08-0x14
+    uint32_t RESERVED1[2];               // Offset: 0x18-0x1C
+    __IO CMPCR;                          // Offset: 0x20
+    uint32_t RESERVED2[2];               // Reserved: 0x24-0x28
+    __IO CFGR;                           // Offset: 0x2C
+} SYSCFG_RegDef_t;                       // SYSCFG
+
+#define SYSCFG_PCLK_ENR()                (RCC->APB2ENR |= (1 << 14))
+#define SYSCFG                           ((SYSCFG_RegDef_t*)SYSCFG_BASEADDR)
+
+
+
 
 
 
@@ -240,10 +288,24 @@ typedef struct {
 
 
 /*
- * Clock Enable Macros for SYSCFG (System Configuration)
+ * Clock Enable Macro for SYSCFG (System Configuration)
  * */
 
-#define SYSCFG_PCLK_ENR()       (RCC->APB2ENR |= (1 << 14))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -315,7 +377,17 @@ typedef struct {
 #define GPIOJ_REG_RESET()		do{(RCC->AHB1RSTR |= (1 << 9)); (RCC->AHB1RSTR &= ~(0 << 9));} while(0)
 #define GPIOK_REG_RESET()		do{(RCC->AHB1RSTR |= (1 << 10)); (RCC->AHB1RSTR &= ~(0 << 10));} while(0)
 
-
+#define	GPIO_BASEADDR_TO_CODE(x)	  ( (x == GPIOA) ? 0 :\
+										(x == GPIOB) ? 1 :\
+                                        (x == GPIOC) ? 2 :\
+                                        (x == GPIOD) ? 3 :\
+                                        (x == GPIOE) ? 4 :\
+                                        (x == GPIOF) ? 5 :\
+                                        (x == GPIOG) ? 6 :\
+                                        (x == GPIOH) ? 7 :\
+                                        (x == GPIOI) ? 8 :\
+                                        (x == GPIOJ) ? 9 :\
+                                        (x == GPIOK) ? 10:0	)
 
 //generic macros
 

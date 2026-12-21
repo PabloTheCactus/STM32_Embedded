@@ -125,6 +125,38 @@ void GPIO_Init(GPIO_Handle_t *pGPIOHandle){
 		 pGPIOHandle->pGPIOx->MODER |= temp;
 		 temp = 0;
 	 }else{
+		 if(pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_IT_FT){
+			 //оскільки налаштовуємо falling edge маємо 1 кроком ініціалізувати FTSR
+			 EXTI->FTSR |= (1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+
+			 //чистимо відповідний біт RTSR бо може бути що він включений
+			 EXTI->RTSR &= ~(1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+		 }else if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_IT_RT){
+			 //оскільки налаштовуємо falling edge маємо 1 кроком ініціалізувати RTSR
+			 EXTI->RTSR |= (1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+
+			 //чистимо відповідний біт RTSR бо може бути що він включений
+			 EXTI->FTSR &= ~(1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+		 }
+		 else if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_IT_RFT){
+		 	 //оскільки налаштовуємо falling і rising edge маємо ініціалізувати FTSR і RTSR
+			 EXTI->FTSR |= (1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+			 EXTI->RTSR |= (1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
+		 }
+		 //2 крок конфігурація порта GPIO в SYSGFG_EXTICR, він вибирає порт який буде займати лінію переривань EXTI
+
+		 SYSCFG_PCLK_ENR();
+		 uint8_t temp1 = ((pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber) / 4);
+		 uint8_t temp2 = (((pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber) % 4) * 4);
+		 uint8_t portcode = GPIO_BASEADDR_TO_CODE(pGPIOHandle->pGPIOx);
+		 SYSCFG->EXTICR[temp1] = (portcode << (temp2));
+
+
+
+
+		 //3 увімкнути EXTI через IMR
+
+		 EXTI->IMR |= (1 << pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
 
 	 }
 
@@ -142,7 +174,6 @@ void GPIO_Init(GPIO_Handle_t *pGPIOHandle){
 	 pGPIOHandle->pGPIOx->PUPDR &= ~(0x3 << 2 * pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber);
 	 pGPIOHandle->pGPIOx->PUPDR |= temp;
 	 temp = 0;
-
 
 	 //OTYPER
 
