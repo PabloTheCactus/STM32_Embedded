@@ -10,6 +10,51 @@
 
 #define __IO                            volatile uint32_t	/*prefix for volatile uint32_t Input Output Pin*/
 
+
+
+/******************************************START:Processor Specific Details *********************************************/
+/*
+ * ARM Cortex Mx Processor NVIC ISERx register Addresses
+ */
+
+#define NVIC_ISER0                      ((__IO*)0xE000E100U)
+#define NVIC_ISER1                      ((__IO*)0xE000E104U)
+#define NVIC_ISER2                      ((__IO*)0xE000E108U)
+#define NVIC_ISER3                      ((__IO*)0xE000E10CU)
+#define NVIC_ISER4                      ((__IO*)0xE000E110U)
+#define NVIC_ISER5                      ((__IO*)0xE000E114U)
+#define NVIC_ISER6                      ((__IO*)0xE000E118U)
+#define NVIC_ISER7                      ((__IO*)0xE000E11CU)
+
+
+
+
+/*
+ * ARM Cortex Mx Processor NVIC IСERx register Addresses
+ */
+#define NVIC_ICER0                      ((__IO*)0xE000E180U)
+#define NVIC_ICER1                      ((__IO*)0xE000E184U)
+#define NVIC_ICER2                      ((__IO*)0xE000E188U)
+#define NVIC_ICER3                      ((__IO*)0xE000E18CU)
+#define NVIC_ICER4                      ((__IO*)0xE000E190U)
+#define NVIC_ICER5                      ((__IO*)0xE000E194U)
+#define NVIC_ICER6                      ((__IO*)0xE000E198U)
+#define NVIC_ICER7                      ((__IO*)0xE000E19CU)
+
+/*
+ * ARM Cortex Mx Processor Priority register Addresses
+ */
+
+#define NVIC_PR_BASE_ADDR				((__IO*)0xE000E400U)
+
+#define NO_PR_BITS_IMPLEMENTED					4 // is only the case for stm32 arm4 microcontrollers, because the first 4 of 8 bits in IPR are not implemented
+
+
+
+
+
+
+
 #define RCC_BASEADDR					0x40023800U  //Reset and clock control base address
 
 /*

@@ -344,9 +344,9 @@ void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber){
 
 
 /*
- * @fn              - GPIO_IRQConfig
+ * @fn              - GPIO_InterruptConfig
  *
- * @brief           - This function configures IRQ for GPIO
+ * @brief           - This function enables and disables IRQ for GPIO
  *
  * @param[in]       - IRQ number
  * @param[in]       - IRQ piority
@@ -357,15 +357,77 @@ void GPIO_ToggleOutputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber){
  * @Note            - none
  */
 
-void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t EnorDi){
-
+void GPIO_InterruptConfig(uint8_t IRQNumber, uint8_t EnorDi){
+	if (EnorDi == ENABLE) {
+	    if (IRQNumber < 32) {
+	    	//ICER0 register
+	        *NVIC_ISER0 |= (1U << IRQNumber);
+	    } else if (IRQNumber < 64) {
+	    	//ICER1 register
+	        *NVIC_ISER1 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 96) {
+	    	//ICER2 register
+	        *NVIC_ISER2 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 128) {
+	        *NVIC_ISER3 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 160) {
+	        *NVIC_ISER4 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 192) {
+	        *NVIC_ISER5 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 224) {
+	        *NVIC_ISER6 |= (1U << (IRQNumber % 32));
+	    } else if (IRQNumber < 256) {
+	        *NVIC_ISER7 |= (1U << (IRQNumber % 32));
+	    }
+	}else{
+		if (IRQNumber < 32) {
+			//ICER0 register
+			*NVIC_ICER0 |= (1U << IRQNumber);
+		} else if (IRQNumber < 64) {
+			//ICER1 register
+			*NVIC_ICER1 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 96) {
+			//ICER2 register
+			*NVIC_ICER2 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 128) {
+			*NVIC_ICER3 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 160) {
+			*NVIC_ICER4 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 192) {
+			*NVIC_ICER5 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 224) {
+			*NVIC_ICER6 |= (1U << (IRQNumber % 32));
+		} else if (IRQNumber < 256) {
+			*NVIC_ICER7 |= (1U << (IRQNumber % 32));
+		}
+	}
 }
 
+/*
+ * @fn              - GPIO_IRQPriorityConfig
+ *
+ * @brief           - This function configures IRQ for GPIO
+ *
+ * @param[in]       - pin number from 0 to 15
+ * @param[in]       -
+ * @param[in]       -
+ *
+ * @return          - void
+ *
+ * @Note            - none
+ */
+
+void GPIO_IRQPriorityConfig (uint8_t IRQNumber, uint8_t IRQPriority){
+	uint8_t iprx = IRQNumber / 4;
+	uint8_t iprx_section = IRQNumber % 4;
+	uint8_t shift_amount = (8 * iprx_section) + (8 - NO_PR_BITS_IMPLEMENTED);
+	*(NVIC_PR_BASE_ADDR + (iprx * 4)) |= (IRQPriority << shift_amount);
+}
 
 /*
  * @fn              - GPIO_IRQHandling
  *
- * @brief           - This function handles IRQ for GPIO
+ * @brief           - This function handles IRQ for GPIO / clears the pending register PR by setting 1
  *
  * @param[in]       - pin number from 0 to 15
  * @param[in]       -
@@ -377,6 +439,13 @@ void GPIO_IRQConfig(uint8_t IRQNumber, uint8_t IRQPriority, uint8_t EnorDi){
  */
 
 void GPIO_IRQHandling(uint8_t PinNumber){
+	if(EXTI->PR & (1 << PinNumber)){
+		//clear
+		EXTI->PR |= (1 << PinNumber);
+	}
+
+
+
 
 }
 

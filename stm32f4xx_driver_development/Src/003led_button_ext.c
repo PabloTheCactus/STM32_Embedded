@@ -10,13 +10,22 @@
 #include "stm32f407xx.h"
 
 #define HIGH 1
-
+#define BTN_PRESSED 1
 
 
 void delay(void)
 {
 	for(uint32_t i = 0; i < 500000; i++);
 }
+
+
+void EXTI0_IRQHandler(void)//button interrupt handling
+{
+	GPIO_IRQHandling(12);//calls driver macro
+}
+
+
+
 int main(void)
 {
 
@@ -29,6 +38,9 @@ int main(void)
 	UserButton.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_IN;
 	UserButton.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;
 	UserButton.GPIO_PinConfig.GPIO_PinOPType = GPIO_PIN_PU;//для того щоб не підключати зовнішній резистор на бредборді
+
+	GPIO_Init(&UserButton);
+
 
 	GPIO_PeriClockControl(GPIOD, ENABLE);
 	GpioLed.pGPIOx = GPIOD;
